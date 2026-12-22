@@ -10,8 +10,13 @@ ExternalProject_Add(upstr_lely_core_libraries    # Name for custom target
   SOURCE_DIR ${CMAKE_CURRENT_BINARY_DIR}/upstream
   INSTALL_DIR "${CMAKE_INSTALL_PREFIX}"  # Installation prefix
   BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/build
-  GIT_REPOSITORY https://gitlab.com/lely_industries/lely-core.git
-  GIT_TAG 9e3267d26018f6f6babd50786f6ae2af89cc57ea
+  # idesign0/id_lely_core @v2.3.5-macos is this exact release, 9e3267d2, plus the changes it needs to
+  # build on macOS: configure.ac never matched *darwin*, so lely treated the platform as lacking
+  # POSIX time, threads and sys/types and redefined struct timespec and CLOCK_* over the SDK's own;
+  # -Wl,--as-needed is GNU ld only; <uchar.h> does not exist on macOS; and three pieces of its own
+  # code assumed libstdc++ or a pre-C23 compiler. On Linux the content is identical to the tag.
+  GIT_REPOSITORY https://github.com/idesign0/id_lely_core.git
+  GIT_TAG v2.3.5-macos
   TIMEOUT 60
   # Pinned commit, so never re-run the update step
   # (it has no stamp and would otherwise trigger patch/configure/build on every invocation)
