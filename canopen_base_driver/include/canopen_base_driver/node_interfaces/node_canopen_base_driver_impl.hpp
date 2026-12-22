@@ -38,7 +38,7 @@ void NodeCanopenBaseDriver<rclcpp_lifecycle::LifecycleNode>::configure(bool call
   try
   {
     this->non_transmit_timeout_ =
-      std::chrono::milliseconds(this->config_["non_transmit_timeout"].as<int>());
+      std::chrono::milliseconds(this->config_["non_transmit_timeout"].template as<int>());
   }
   catch (...)
   {
@@ -49,7 +49,7 @@ void NodeCanopenBaseDriver<rclcpp_lifecycle::LifecycleNode>::configure(bool call
 
   try
   {
-    polling_ = this->config_["polling"].as<bool>();
+    polling_ = this->config_["polling"].template as<bool>();
   }
   catch (...)
   {
@@ -60,7 +60,7 @@ void NodeCanopenBaseDriver<rclcpp_lifecycle::LifecycleNode>::configure(bool call
   {
     try
     {
-      period_ms_ = this->config_["period"].as<std::uint32_t>();
+      period_ms_ = this->config_["period"].template as<std::uint32_t>();
     }
     catch (...)
     {
@@ -102,7 +102,7 @@ void NodeCanopenBaseDriver<rclcpp_lifecycle::LifecycleNode>::configure(bool call
   std::optional<int> sdo_timeout_ms;
   try
   {
-    sdo_timeout_ms = std::optional(this->config_["sdo_timeout_ms"].as<int>());
+    sdo_timeout_ms = std::optional(this->config_["sdo_timeout_ms"].template as<int>());
   }
   catch (...)
   {
@@ -112,7 +112,7 @@ void NodeCanopenBaseDriver<rclcpp_lifecycle::LifecycleNode>::configure(bool call
   std::optional<int> boot_timeout_ms;
   try
   {
-    boot_timeout_ms = std::optional(this->config_["boot_timeout_ms"].as<int>());
+    boot_timeout_ms = std::optional(this->config_["boot_timeout_ms"].template as<int>());
   }
   catch (...)
   {
@@ -125,7 +125,7 @@ void NodeCanopenBaseDriver<rclcpp::Node>::configure(bool called_from_base)
   try
   {
     this->non_transmit_timeout_ =
-      std::chrono::milliseconds(this->config_["non_transmit_timeout"].as<int>());
+      std::chrono::milliseconds(this->config_["non_transmit_timeout"].template as<int>());
   }
   catch (...)
   {
@@ -136,7 +136,7 @@ void NodeCanopenBaseDriver<rclcpp::Node>::configure(bool called_from_base)
 
   try
   {
-    polling_ = this->config_["polling"].as<bool>();
+    polling_ = this->config_["polling"].template as<bool>();
   }
   catch (...)
   {
@@ -147,7 +147,7 @@ void NodeCanopenBaseDriver<rclcpp::Node>::configure(bool called_from_base)
   {
     try
     {
-      period_ms_ = this->config_["period"].as<std::uint32_t>();
+      period_ms_ = this->config_["period"].template as<std::uint32_t>();
     }
     catch (...)
     {
@@ -189,7 +189,7 @@ void NodeCanopenBaseDriver<rclcpp::Node>::configure(bool called_from_base)
   std::optional<int> sdo_timeout_ms;
   try
   {
-    sdo_timeout_ms = std::optional(this->config_["sdo_timeout_ms"].as<int>());
+    sdo_timeout_ms = std::optional(this->config_["sdo_timeout_ms"].template as<int>());
   }
   catch (...)
   {
@@ -199,7 +199,7 @@ void NodeCanopenBaseDriver<rclcpp::Node>::configure(bool called_from_base)
   std::optional<int> boot_timeout_ms;
   try
   {
-    boot_timeout_ms = std::optional(this->config_["boot_timeout_ms"].as<int>());
+    boot_timeout_ms = std::optional(this->config_["boot_timeout_ms"].template as<int>());
   }
   catch (...)
   {

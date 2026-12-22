@@ -18,7 +18,14 @@
 #include <lely/coapp/slave.hpp>
 #include <lely/ev/co_task.hpp>
 #include <lely/ev/loop.hpp>
+// lely installs io2/linux/can.hpp only on Linux, where the CAN subsystem exists. On macOS the
+// equivalent is io2/macos/can.hpp, which gives the same CanController and CanChannel on lely's
+// virtual bus -- see that header for what it does and does not do.
+#if defined(__APPLE__)
+#include <lely/io2/macos/can.hpp>
+#else
 #include <lely/io2/linux/can.hpp>
+#endif
 #include <lely/io2/posix/poll.hpp>
 #include <lely/io2/sys/io.hpp>
 #include <lely/io2/sys/sigset.hpp>
